@@ -1,0 +1,36 @@
+{
+  "description": "Adds and removes POSIX capabilities from running containers.",
+  "properties": {
+    "add": {
+      "description": "add lists the capabilities to add to the container.",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-type": "atomic"
+    },
+    "drop": {
+      "description": "drop lists the capabilities to remove from the container.",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

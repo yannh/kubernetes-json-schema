@@ -1,0 +1,26 @@
+{
+  "description": "Sysctl defines a kernel parameter to be set",
+  "properties": {
+    "name": {
+      "description": "name of a property to set",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "value of a property to set",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "value"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

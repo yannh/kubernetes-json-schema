@@ -1,0 +1,32 @@
+{
+  "description": "ShareableCapacityStatus reports aggregate amounts for a single shareable capacity key.",
+  "properties": {
+    "available": {
+      "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.38.0/_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+      "description": "available is Total minus Consumed, never negative."
+    },
+    "consumed": {
+      "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.38.0/_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+      "description": "consumed is the amount drawn by current allocations."
+    },
+    "name": {
+      "description": "name is the capacity name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "total": {
+      "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.38.0/_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity",
+      "description": "total is the sum of this capacity across shareable devices in the pool."
+    }
+  },
+  "required": [
+    "name",
+    "total",
+    "consumed",
+    "available"
+  ],
+  "type": "object",
+  "$schema": "http://json-schema.org/schema#"
+}

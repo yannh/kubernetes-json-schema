@@ -1,0 +1,598 @@
+{
+  "description": "NodeStatus is information about the current status of a node.",
+  "properties": {
+    "addresses": {
+      "description": "List of addresses reachable to the node. Queried from cloud provider, if available. More info: https://kubernetes.io/docs/reference/node/node-status/#addresses Note: This field is declared as mergeable, but the merge key is not sufficiently unique, which can cause data corruption when it is merged. Callers should instead use a full-replacement patch. See https://pr.k8s.io/79391 for an example. Consumers should assume that addresses can change during the lifetime of a Node. However, there are some exceptions where this may not be possible, such as Pods that inherit a Node's address in its own status or consumers of the downward API (status.hostIP).",
+      "items": {
+        "description": "NodeAddress contains information for the node's address.",
+        "properties": {
+          "address": {
+            "description": "address is the node address.",
+            "type": "string"
+          },
+          "type": {
+            "description": "type is the node address type, one of Hostname, ExternalIP or InternalIP.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "address"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map",
+      "x-kubernetes-patch-merge-key": "type",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "allocatable": {
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        ]
+      },
+      "description": "Allocatable represents the resources of a node that are available for scheduling. Defaults to Capacity.",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "capacity": {
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        ]
+      },
+      "description": "Capacity represents the total resources of a node. More info: https://kubernetes.io/docs/reference/node/node-status/#capacity",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "conditions": {
+      "description": "Conditions is an array of current observed node conditions. More info: https://kubernetes.io/docs/reference/node/node-status/#condition",
+      "items": {
+        "description": "NodeCondition contains condition information for a node.",
+        "properties": {
+          "lastHeartbeatTime": {
+            "description": "Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastTransitionTime": {
+            "description": "Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": {
+            "description": "message is a human readable message indicating details about last transition.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "description": "reason is the (brief) reason for the condition's last transition.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "description": "status is the status of the condition, one of True, False, Unknown.",
+            "type": "string"
+          },
+          "type": {
+            "description": "type is the type of node condition.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "status"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map",
+      "x-kubernetes-patch-merge-key": "type",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "config": {
+      "description": "NodeConfigStatus describes the status of the config assigned by Node.Spec.ConfigSource.",
+      "properties": {
+        "active": {
+          "description": "NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22",
+          "properties": {
+            "configMap": {
+              "description": "ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration",
+              "properties": {
+                "kubeletConfigKey": {
+                  "description": "kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "name is the metadata.name of the referenced ConfigMap. This field is required in all cases.",
+                  "type": "string"
+                },
+                "namespace": {
+                  "description": "namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.",
+                  "type": "string"
+                },
+                "resourceVersion": {
+                  "description": "resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "uid": {
+                  "description": "uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "namespace",
+                "name",
+                "kubeletConfigKey"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "assigned": {
+          "description": "NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22",
+          "properties": {
+            "configMap": {
+              "description": "ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration",
+              "properties": {
+                "kubeletConfigKey": {
+                  "description": "kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "name is the metadata.name of the referenced ConfigMap. This field is required in all cases.",
+                  "type": "string"
+                },
+                "namespace": {
+                  "description": "namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.",
+                  "type": "string"
+                },
+                "resourceVersion": {
+                  "description": "resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "uid": {
+                  "description": "uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "namespace",
+                "name",
+                "kubeletConfigKey"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "error": {
+          "description": "error describes any problems reconciling the Spec.ConfigSource to the Active config. Errors may occur, for example, attempting to checkpoint Spec.ConfigSource to the local Assigned record, attempting to checkpoint the payload associated with Spec.ConfigSource, attempting to load or validate the Assigned config, etc. Errors may occur at different points while syncing config. Earlier errors (e.g. download or checkpointing errors) will not result in a rollback to LastKnownGood, and may resolve across Kubelet retries. Later errors (e.g. loading or validating a checkpointed config) will result in a rollback to LastKnownGood. In the latter case, it is usually possible to resolve the error by fixing the config assigned in Spec.ConfigSource. You can find additional information for debugging by searching the error message in the Kubelet log. Error is a human-readable description of the error state; machines can check whether or not Error is empty, but should not rely on the stability of the Error text across Kubelet versions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastKnownGood": {
+          "description": "NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil. This API is deprecated since 1.22",
+          "properties": {
+            "configMap": {
+              "description": "ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node. This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration",
+              "properties": {
+                "kubeletConfigKey": {
+                  "description": "kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "name is the metadata.name of the referenced ConfigMap. This field is required in all cases.",
+                  "type": "string"
+                },
+                "namespace": {
+                  "description": "namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.",
+                  "type": "string"
+                },
+                "resourceVersion": {
+                  "description": "resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "uid": {
+                  "description": "uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "namespace",
+                "name",
+                "kubeletConfigKey"
+              ],
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "daemonEndpoints": {
+      "description": "NodeDaemonEndpoints lists ports opened by daemons running on the Node.",
+      "properties": {
+        "kubeletEndpoint": {
+          "description": "DaemonEndpoint contains information about a single Daemon endpoint.",
+          "properties": {
+            "Port": {
+              "description": "Port number of the given endpoint.",
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "Port"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "declaredFeatures": {
+      "description": "DeclaredFeatures represents the features related to feature gates that are declared by the node.",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-type": "atomic"
+    },
+    "features": {
+      "description": "NodeFeatures describes the set of features implemented by the CRI implementation. The features contained in the NodeFeatures should depend only on the cri implementation independent of runtime handlers.",
+      "properties": {
+        "supplementalGroupsPolicy": {
+          "description": "supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "images": {
+      "description": "List of container images on this node",
+      "items": {
+        "description": "Describe a container image",
+        "properties": {
+          "names": {
+            "description": "names by which this image is known. e.g. [\"kubernetes.example/hyperkube:v1.0.7\", \"cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7\"]",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-kubernetes-list-type": "atomic"
+          },
+          "sizeBytes": {
+            "description": "sizeBytes is the size of the image in bytes.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-type": "atomic"
+    },
+    "nodeInfo": {
+      "description": "NodeSystemInfo is a set of ids/uuids to uniquely identify the node.",
+      "properties": {
+        "architecture": {
+          "description": "architecture reported by the node.",
+          "type": "string"
+        },
+        "bootID": {
+          "description": "bootID reported by the node.",
+          "type": "string"
+        },
+        "containerRuntimeVersion": {
+          "description": "containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).",
+          "type": "string"
+        },
+        "kernelVersion": {
+          "description": "kernelVersion is kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).",
+          "type": "string"
+        },
+        "kubeProxyVersion": {
+          "description": "kubeProxyVersion reported by the node, deprecated.",
+          "type": "string"
+        },
+        "kubeletVersion": {
+          "description": "kubeletVersion reported by the node.",
+          "type": "string"
+        },
+        "machineID": {
+          "description": "machineID reported by the node. For unique machine identification in the cluster this field is preferred. Learn more from man(5) machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html",
+          "type": "string"
+        },
+        "operatingSystem": {
+          "description": "operatingSystem reported by the node.",
+          "type": "string"
+        },
+        "osImage": {
+          "description": "osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).",
+          "type": "string"
+        },
+        "runningInUserNamespace": {
+          "description": "runningInUserNamespace indicates whether the node is running in a user namespace.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "swap": {
+          "description": "NodeSwapStatus represents swap memory information.",
+          "properties": {
+            "capacity": {
+              "description": "capacity is the total amount of swap memory in bytes.",
+              "format": "int64",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "systemUUID": {
+          "description": "systemUUID reported by the node. For unique machine identification MachineID is preferred. This field is specific to Red Hat hosts https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "machineID",
+        "systemUUID",
+        "bootID",
+        "kernelVersion",
+        "osImage",
+        "containerRuntimeVersion",
+        "kubeletVersion",
+        "kubeProxyVersion",
+        "operatingSystem",
+        "architecture"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "phase": {
+      "description": "NodePhase is the recently observed lifecycle phase of the node. More info: https://kubernetes.io/docs/concepts/nodes/node/#phase The field is never populated, and now is deprecated.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtimeHandlers": {
+      "description": "The available runtime handlers.",
+      "items": {
+        "description": "NodeRuntimeHandler is a set of runtime handler information.",
+        "properties": {
+          "features": {
+            "description": "NodeRuntimeHandlerFeatures is a set of features implemented by the runtime handler.",
+            "properties": {
+              "cgroupNamespaces": {
+                "description": "cgroupNamespaces is set to true if the runtime handler supports specifying whether to use the host cgroup namespace for privileged and non-privileged containers.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "recursiveReadOnlyMounts": {
+                "description": "recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "userNamespaces": {
+                "description": "userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "name is the runtime handler name. Empty for the default runtime handler.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-type": "atomic"
+    },
+    "volumesAttached": {
+      "description": "List of volumes that are attached to the node.",
+      "items": {
+        "description": "AttachedVolume describes a volume attached to a node",
+        "properties": {
+          "devicePath": {
+            "description": "devicePath represents the path where the attached volume is available on the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX) that the kubelet uses to mount and format the volume. On Windows nodes there is no /dev device tree, so this carries the CSI VolumeID (the attach identity reported by the CSI driver) instead of a device path.",
+            "type": "string"
+          },
+          "name": {
+            "description": "name of the attached volume",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "devicePath"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-type": "atomic"
+    },
+    "volumesInUse": {
+      "description": "List of attachable volumes in use (mounted) by the node.",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ],
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "type": "object",
+  "$schema": "http://json-schema.org/schema#"
+}
